@@ -43,8 +43,8 @@ def test_oast_payload_types_are_detected_by_their_interaction():
 
 def test_each_oast_payload_gets_its_own_domain():
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "benchmark"))
-    from fwa_scan import with_oast_domains
+    from fwa_oast import insert_oast_domains
     rows = [{"Payload": "http://{oast}/", "Type": "SSRF_OAST"}, {"Payload": "file:///etc/passwd", "Type": "SSRF"},
             {"Payload": ";ping -c 1 {oast}", "Type": "CMDI_OAST"}]
-    assert [row["Payload"] for row in with_oast_domains(rows, ["a.oast.lab", "b.oast.lab"])] == \
+    assert [row["Payload"] for row in insert_oast_domains(rows, ["a.oast.lab", "b.oast.lab"])] == \
         ["http://a.oast.lab/", "file:///etc/passwd", ";ping -c 1 b.oast.lab"]
